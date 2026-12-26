@@ -22576,30 +22576,6 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "By R9OOT"
-		(at 141.7256 88.993845 0)
-		(layer "B.SilkS")
-		(uuid "0a159391-fbcf-4507-84f3-1dd0efec7723")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.254)
-			)
-			(justify left bottom mirror)
-		)
-	)
-	(gr_text "From Siberia with love"
-		(at 148.2256 124.327075 0)
-		(layer "B.SilkS")
-		(uuid "b9847db2-bdeb-4bee-b119-328504c1647c")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.254)
-			)
-			(justify left bottom mirror)
-		)
-	)
 	(gr_text "HJ7-RMN"
 		(at 140 108 0)
 		(layer "B.SilkS")
