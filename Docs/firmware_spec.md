@@ -4,8 +4,6 @@
 Crear la variante MeshCore `variants/rmn01meshp/` en el repo `120m4n/MeshCore-HJ7RMN`, partiendo de la variante existente `variants/ebytemesh/` de la rama `feature/ebytemesh`. La placa es la misma que ebytemesh (Pro Micro nRF52840, pinout faketec). Lo único que cambia es la radio: **Ai-Thinker Ra-01SCH-P = LLCC68 + amplificador externo KCT8102L, cristal de 32 MHz, sin TCXO.**
 
 Hardware de referencia: https://github.com/120m4n/RMN-01mesh-p (README, `Docs/RMN-01mesh-p_schematic.pdf`).
-Hoja de datos del módulo: https://en.ai-thinker.com/Uploads/file/20240815/20240815153718_25045.pdf
-
 ## 2. Pines (idénticos a `variants/promicro/variant.h`, no los cambies)
 
 | Señal | nRF52840 | Arduino # | Macro existente |
