@@ -1,72 +1,80 @@
-# EbyMeshCore
+# RMN-01mesh-p
 
-LoRa mesh node PCB: Pro Micro nRF52840 (nice!nano clone) + Ebyte E22-900M30S / E22-900M33S (SX1262), fed from an external 5 V (max 5.5 V) supply through an AMS1117-3.3 LDO. Targeted at [MeshCore](https://github.com/meshcore-dev/MeshCore) firmware.
+LoRa mesh node PCB: Pro Micro nRF52840 (nice!nano clone) + Ai-Thinker **Ra-01SCH-P** (LLCC68 + KCT8102L PA, +29 dBm, 803–930 MHz), fed from an external 5 V supply through a TPS563201 buck converter (5 V → 3.3 V, 3 A). Targeted at [MeshCore](https://github.com/meshcore-dev/MeshCore) firmware.
 
-> **This is a variant.** The hardware is [Ebytastic](https://github.com/Sobollion/Ebytastic) by [Sobollion](https://github.com/Sobollion), itself derived from [faketec v4](https://github.com/gargomoma/fakeTec_pcb). This repo ports the project to KiCad 10 and switches the firmware focus from Meshtastic to MeshCore. For the original photos, Meshtastic firmware images, Altium sources and the Russian README, see the upstream repo.
+> **This is a fork of [EbyMeshCore](https://github.com/120m4n/EbyMeshCore)** (Ebyte E22 version). That board is itself a KiCad 10 port of [Ebytastic](https://github.com/Sobollion/Ebytastic) by [Sobollion](https://github.com/Sobollion), derived from [faketec v4](https://github.com/gargomoma/fakeTec_pcb). Here the E22 is replaced by the Ra-01SCH-P and the AMS1117 LDO by a buck converter that can supply the module.
 
-> **WARNING:** do not power the board from USB and the external 5 V input at the same time — it damages the LDO.
+> **WARNINGS**
+> - Do not power the board from USB and the external 5 V input at the same time.
+> - **Never set the LLCC68 above +3 dBm.** The module's PA burns out with more than +15 dBm at its input; Ai-Thinker recommends 0–3 dBm (→ up to +29 dBm out).
+> - Always connect the antenna before transmitting. At +29 dBm check your country's EIRP limit.
+
+## Ra-01SCH-P vs E22
+
+| | E22-900M30S/33S | Ra-01SCH-P |
+|---|---|---|
+| Chip | SX1262 | **LLCC68** |
+| Supply | 5 V (VCC) | **3.0–3.6 V, > 1 A** (750 mA TX at +29 dBm) |
+| Oscillator | TCXO on DIO3 | 32 MHz crystal, **no TCXO** |
+| RF switch | RXEN (P0.17) / TXEN (DIO2) | DIO2 inside the module; RF_EN (PA enable) has an internal 10k pull-up |
+| LoRa | BW 7.8–500 kHz, SF5–12 | **BW 125/250/500 kHz only**; SF5–9 @125, SF5–10 @250, SF5–11 @500 |
+
+LLCC68 limits: presets with BW 62.5 kHz (e.g. Australia Narrow) or SF11+ at BW 250 do not work. Wide presets (e.g. 915.8 MHz, BW250, SF10) do.
+
+Datasheet: [Ra-01SCH-P Specification V1.0.0](https://en.ai-thinker.com/Uploads/file/20240815/20240815153718_25045.pdf).
 
 ## Firmware
 
-MeshCore variant `variants/ebytemesh/` in [120m4n/MeshCore-HJ7RMN](https://github.com/120m4n/MeshCore-HJ7RMN/tree/feature/ebytemesh), branch `feature/ebytemesh`.
+There is no MeshCore variant for this board yet. Starting point: `variants/ebytemesh/` in [120m4n/MeshCore-HJ7RMN](https://github.com/120m4n/MeshCore-HJ7RMN/tree/feature/ebytemesh) (faketec pinout = this PCB). It needs:
 
-- Reuses `variants/promicro` (faketec pinout = this PCB).
-- `EbyteMeshBoard`: battery reports 0 mV (P0.31 floats, no battery).
-- `EbyteMeshRadioWrapper`: clamps every `setTxPower()` to `MAX_LORA_TX_POWER`.
-- Module selected in `[ebytemesh_module]`:
-  - E22-900M30S: `LORA_TX_POWER=22`
-  - E22-900M33S: `LORA_TX_POWER=8`, `MAX_LORA_TX_POWER=8` (33S PA input must stay ≤ 9 dBm)
-- Envs: `EbyteMesh_repeater`, `EbyteMesh_companion_radio_usb`, `EbyteMesh_companion_radio_ble`.
+- LLCC68 radio class instead of SX1262.
+- No TCXO: `SX126X_DIO3_TCXO_VOLTAGE=0` (1.8 V TCXO mode makes init fail).
+- No `SX126X_RXEN` (RF_EN is not wired; P0.17 is free). Keep `SX126X_DIO2_AS_RF_SWITCH`.
+- `LORA_TX_POWER=2`, `MAX_LORA_TX_POWER=3`, using the `setTxPower()` clamp of `EbyteMeshRadioWrapper`.
 
-Flash by copying the `.uf2` onto the Pro Micro's UF2 bootloader drive.
+### Pinout (nRF52840 ↔ Ra-01SCH-P)
 
-### Pinout (nRF52840)
-
-| Function | Pin |
-|---|---|
-| SPI SCK / MOSI / MISO | P0.02 / P1.15 / P1.11 |
-| LoRa CS | P1.13 |
-| DIO1 | P0.10 |
-| BUSY | P0.29 |
-| RESET | P0.09 |
-| RXEN | P0.17 |
-| TXEN | driven by SX1262 DIO2 |
-| TCXO | DIO3, 1.8 V |
+| Function | nRF52840 | Module pin |
+|---|---|---|
+| SCK | P1.11 | 12 |
+| MOSI | P1.15 | 14 |
+| MISO | P0.02 | 13 |
+| NSS (CS) | P1.13 | 15 |
+| DIO1 | P0.10 | 6 |
+| BUSY | P0.29 | 10 |
+| RESET | P0.09 | 4 |
+| RF_EN | not connected (internal pull-up) | 11 |
+| DIO2 / DIO3 / VCCPA | not connected | 7 / 8 / 5 |
 
 ## Power
 
-- `+5v` comes only from J2 (`5V_IN`) and feeds the E22 VCC and the AMS1117 input.
-- The Pro Micro 3V3 pin is tied directly to the AMS1117 output (`+3.3v`); VBUS is not on the header.
-- **USB only:** the MCU and 3.3 V loads (I2C, SW_OUT, pull-ups) run, but the E22 is unpowered → radio init fails. Fine for flashing/config only.
-- USB can't drive the radio without a hardware change (e.g. Schottky VBUS → `+5v`), and 500 mA is below the E22's 600–670 mA TX current at 30 dBm (more at 33 dBm).
-- Supply: 5 V, 1 A (1.3 A peak for the 33S).
+- `+5v` comes only from J2 (`5V_IN`) and feeds the TPS563201 (U3) input (VIN 4.5–17 V).
+- U3 output (`+3.3v`) feeds the module 3V3 pin (100 µF + 22 µF + 0.1 µF next to it) and the Pro Micro 3V3 pin; VBUS is not on the header.
+- **USB only:** the Pro Micro regulator back-feeds `+3.3v`, so the module powers up and the radio initialises, but that regulator cannot supply the 750 mA TX current. Flash/configure only; do not transmit on USB power.
+- Supply: 5 V, ≥ 1 A.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `EbyMeshCore.kicad_pro` / `.kicad_pcb` | KiCad 10 project; the PCB (imported from Altium) is the source of truth |
-| `EbyMeshCore.kicad_sch` | Schematic reconstructed after import (PDF: `Docs/EbyMeshCore_schematic.pdf`) |
-| `EbyMeshCore.kicad_sym`, `EbyMeshCore.pretty/` | Project-local symbol and footprint libraries |
-| `production/` | JLCPCB outputs (Fabrication Toolkit): Gerbers, BOM, positions |
-| `Docs/` | E22 datasheets, Pro Micro nRF52840 schematic |
+| `RMN-01mesh-p.kicad_pro` / `.kicad_pcb` | KiCad 10 project; the PCB is the source of truth |
+| `RMN-01mesh-p.kicad_sch` | Schematic (PDF: `Docs/RMN-01mesh-p_schematic.pdf`) |
+| `EbyMeshCore.kicad_sym`, `EbyMeshCore.pretty/` | Project-local symbol and footprint libraries (nickname kept from the parent project) |
+| `production/` | JLCPCB outputs (Fabrication Toolkit): Gerbers, BOM, positions; `*_top.csv` = top side only |
+| `Docs/` | Pro Micro nRF52840 schematic, recycled-capacitor notes, E22 datasheets (parent project) |
 
 ## BOM
 
 - Pro Micro nRF52840 (nice!nano clone)
-- Ebyte E22-900M30S or E22-900M33S
-- AMS1117-3.3
-- Electrolytic cap 220 µF 16 V, SMD D6.3×7.7 mm (LCSC C59928)
-- Ceramic caps: 2× 0.1 µF, 1 µF, 4.7 µF
-- Push buttons
-- SMA-F edge connector
+- Ai-Thinker Ra-01SCH-P (hand-soldered, not in the JLC BOM)
+- TPS563201DDCR (C116592), 2.2 µH FNR4030S2R2MT (C167869)
+- Ceramic caps: 10 µF 0805 (C15850), 3× 22 µF 0805 (C45783), 100 µF 1206 (C15008), 2× 0.1 µF 0603 (C14663), plus C2–C5 from the parent board
+- Resistors 0603: 33 kΩ (C4216), 10 kΩ (C25804)
+- Electrolytic cap 220 µF 16 V, SMD D6.3×7.7 mm (C59928)
+- Push buttons, SMA-F edge connector
 - Optional: MOSFETs (SOT-23) for peripherals, 10 kΩ I2C pull-ups
 
 Full BOM with JLCPCB parts: `production/bom.csv`.
-
-## TODO: E22P-915M30S
-
-Same footprint and wiring, but pin 6 is a FEM enable that must be HIGH in both TX and RX (current firmware drives it as RXEN → LOW during TX). Fix: `-D EBYTE_E22P` + `radio.setRfSwitchTable(...)` on P0.17 (STBY LOW, RX HIGH, TX HIGH). E22P allows 22 dBm input (`LORA_TX_POWER=22`) and has VCC max 5.25 V — feed 5.0 V. Not implemented yet.
 
 ## Credits
 
