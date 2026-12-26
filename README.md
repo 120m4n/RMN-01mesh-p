@@ -25,12 +25,22 @@ Datasheet: [Ra-01SCH-P Specification V1.0.0](https://en.ai-thinker.com/Uploads/f
 
 ## Firmware
 
-There is no MeshCore variant for this board yet. Starting point: `variants/ebytemesh/` in [120m4n/MeshCore-HJ7RMN](https://github.com/120m4n/MeshCore-HJ7RMN/tree/feature/ebytemesh) (faketec pinout = this PCB). It needs:
+MeshCore variant `variants/rmn01meshp/` in [120m4n/MeshCore-HJ7RMN, branch `feature/rmn01meshp`](https://github.com/120m4n/MeshCore-HJ7RMN/tree/feature/rmn01meshp). Spec: [`Docs/firmware_spec.md`](Docs/firmware_spec.md).
 
-- LLCC68 radio class instead of SX1262.
-- No TCXO: `SX126X_DIO3_TCXO_VOLTAGE=0` (1.8 V TCXO mode makes init fail).
-- No `SX126X_RXEN` (RF_EN is not wired; P0.17 is free). Keep `SX126X_DIO2_AS_RF_SWITCH`.
-- `LORA_TX_POWER=2`, `MAX_LORA_TX_POWER=3`, using the `setTxPower()` clamp of `EbyteMeshRadioWrapper`.
+| Env | Use |
+|---|---|
+| `RMN01MeshP_repeater` | Repeater (advert name "HJ7-RMN Repeater") |
+| `RMN01MeshP_companion_radio_usb` | Companion over USB serial |
+| `RMN01MeshP_companion_radio_ble` | Companion over BLE (PIN 123456) |
+
+```
+pio run -e RMN01MeshP_repeater -t upload
+```
+
+What the variant does on top of the faketec/ProMicro pinout:
+- LLCC68 radio class (`CustomLLCC68`), no TCXO (`SX126X_DIO3_TCXO_VOLTAGE=0`), no `SX126X_RXEN`; DIO2 switches TX/RX.
+- TX power clamped to 3 dBm on every `setTxPower()` (`LORA_TX_POWER=2`, `MAX_LORA_TX_POWER=3`): more than +15 dBm into the PA burns it.
+- Invalid BW/SF combinations fall back to the default preset: **915.8 MHz, BW 250, SF 10, CR 5** (provisional). The LLCC68 accepts only BW 125/250/500, so MeshCore presets with BW 62.5 (e.g. the US default) do not work.
 
 ### Pinout (nRF52840 ↔ Ra-01SCH-P)
 

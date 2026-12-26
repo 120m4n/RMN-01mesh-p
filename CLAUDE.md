@@ -22,9 +22,9 @@ Power topology (from PCB nets): `+5v` is fed only by J2 (`5V_IN`) and supplies U
 - `.history/` — KiCad automatic local-history snapshots, not source.
 - `Docs/` — Pro Micro nRF52840 schematic (pin-mapping reference), recycled-capacitor notes and E22 datasheets from the parent project. Ra-01SCH-P datasheet: https://en.ai-thinker.com/Uploads/file/20240815/20240815153718_25045.pdf
 
-## Firmware (not written yet)
+## Firmware
 
-Base on `variants/ebytemesh/` in https://github.com/120m4n/MeshCore-HJ7RMN, branch `feature/ebytemesh` (faketec pinout = this PCB: SCK P1.11, MOSI P1.15, MISO P0.02, CS P1.13, DIO1 P0.10, BUSY P0.29, RESET P0.09). Changes needed: LLCC68 radio class; `SX126X_DIO3_TCXO_VOLTAGE=0` (no TCXO); no `SX126X_RXEN` (P0.17 unused); keep `SX126X_DIO2_AS_RF_SWITCH`; `LORA_TX_POWER=2 MAX_LORA_TX_POWER=3` with the `EbyteMeshRadioWrapper` clamp.
+MeshCore variant `variants/rmn01meshp/` in https://github.com/120m4n/MeshCore-HJ7RMN, branch `feature/rmn01meshp` (spec: `Docs/firmware_spec.md`). Reuses `variants/promicro` (faketec pinout = this PCB: SCK P1.11, MOSI P1.15, MISO P0.02, CS P1.13, DIO1 P0.10, BUSY P0.29, RESET P0.09) plus `RMN01MeshPBoard` and an LLCC68 wrapper: no TCXO, no RXEN, DIO2 as RF switch, TX clamped to 3 dBm (`LORA_TX_POWER=2 MAX_LORA_TX_POWER=3`), invalid BW/SF fall back to 915.8 MHz / BW 250 / SF 10 / CR 5. Envs: `RMN01MeshP_repeater`, `RMN01MeshP_companion_radio_usb`, `RMN01MeshP_companion_radio_ble`.
 
 ## JLCPCB assembly: target is ECONOMIC PCBA (every rule below must hold)
 
