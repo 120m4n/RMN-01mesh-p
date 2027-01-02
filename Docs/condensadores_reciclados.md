@@ -1,5 +1,7 @@
 # RMN-01mesh-p: condensadores reciclados
 
+> **Solo para la placa v0.1.** En la v0.2 cambian las posiciones y los valores: C2 y C8 no existen, C1 va en la línea de batería (+B), C3 y C9 son 0603 nuevos. Solo C1, C4 y C5 admiten piezas recicladas. Ver `production/bom.csv`.
+
 Lista para buscar en chatarra y soldar a mano. Sólo C1–C5 admiten piezas recicladas; C6–C12 son del regulador y del módulo y deben ser nuevos (ver §2).
 
 Orden de izquierda a derecha en la vista superior de la PCB, junto al borde superior:

@@ -1,11 +1,13 @@
 # RMN-01mesh-p
 
-LoRa mesh node PCB: Pro Micro nRF52840 (nice!nano clone) + Ai-Thinker **Ra-01SCH-P** (LLCC68 + KCT8102L PA, +29 dBm, 803–930 MHz), fed from an external 5 V supply through a TPS563201 buck converter (5 V → 3.3 V, 3 A). Targeted at [MeshCore](https://github.com/meshcore-dev/MeshCore) firmware.
+LoRa mesh node PCB: Pro Micro nRF52840 (nice!nano clone) + Ai-Thinker **Ra-01SCH-P** (LLCC68 + KCT8102L PA, +29 dBm, 803–930 MHz), powered from a single **18650 Li-ion cell** (1S). The radio has its own low-noise 3.3 V / 2 A LDO (LD39200). Targeted at [MeshCore](https://github.com/meshcore-dev/MeshCore) firmware.
 
-> **This is a fork of [EbyMeshCore](https://github.com/120m4n/EbyMeshCore)** (Ebyte E22 version). That board is itself a KiCad 10 port of [Ebytastic](https://github.com/Sobollion/Ebytastic) by [Sobollion](https://github.com/Sobollion), derived from [faketec v4](https://github.com/gargomoma/fakeTec_pcb). Here the E22 is replaced by the Ra-01SCH-P and the AMS1117 LDO by a buck converter that can supply the module.
+> **This is a fork of [EbyMeshCore](https://github.com/120m4n/EbyMeshCore)** (Ebyte E22 version). That board is itself a KiCad 10 port of [Ebytastic](https://github.com/Sobollion/Ebytastic) by [Sobollion](https://github.com/Sobollion), derived from [faketec v4](https://github.com/gargomoma/fakeTec_pcb). Here the E22 is replaced by the Ra-01SCH-P and the supply by a battery input with a dedicated LDO for the radio.
 
 > **WARNINGS**
-> - Do not power the board from USB and the external 5 V input at the same time.
+> - **v0.2: J2 is a battery input (3.0–4.2 V), not 5 V.** Use an 18650 with a protection circuit (PCM).
+> - Never insert the cell reversed while USB is connected. Without USB, Q4 protects the board.
+> - v0.2 has not been fabricated or tested yet.
 > - **Never set the LLCC68 above +3 dBm.** The module's PA burns out with more than +15 dBm at its input; Ai-Thinker recommends 0–3 dBm (→ up to +29 dBm out).
 > - Always connect the antenna before transmitting. At +29 dBm check your country's EIRP limit.
 
@@ -58,10 +60,17 @@ What the variant does on top of the faketec/ProMicro pinout:
 
 ## Power
 
-- `+5v` comes only from J2 (`5V_IN`) and feeds the TPS563201 (U3) input (VIN 4.5–17 V).
-- U3 output (`+3.3v`) feeds the module 3V3 pin (100 µF + 22 µF + 0.1 µF next to it) and the Pro Micro 3V3 pin; VBUS is not on the header.
-- **USB only:** the Pro Micro regulator back-feeds `+3.3v`, so the module powers up and the radio initialises, but that regulator cannot supply the 750 mA TX current. Flash/configure only; do not transmit on USB power.
-- Supply: 5 V, ≥ 1 A.
+```
+J2 18650 ─► Q4 (reverse polarity) ─► +B ─┬─► Pro Micro B+ ─► +3.3v (its own regulator) ─► I2C, SW_OUT, U3 enable
+                                         ├─► 1M/1M divider ─► P0.31 (battery level)
+                                         └─► FB1 (ferrite) ─► U3 LDO 3.3 V 2 A ─► +3V3_RF ─► Ra-01SCH-P only
+```
+
+- **Pro Micro:** powered through B+, as the board is designed for. With USB connected it charges the cell.
+- **Ra-01SCH-P:** 3.0–3.6 V, 750 mA in TX, > 1 A peak. The LDO gives 2 A.
+- **Low battery (calculated, not measured):** the radio keeps 3.3 V down to about 3.4–3.5 V at the cell and stays above its 3.0 V minimum down to about 3.2 V. Stop transmitting below ~3.3 V.
+- **RF noise:** no switching converter on the board; the radio rail is separate and filtered by FB1, the LDO and 100 µF + 22 µF + 0.1 µF + 47 pF at the module pin; GND planes are stitched every ~4 mm.
+- **USB only, no cell:** flash and configure; do not transmit.
 
 ## Repository layout
 
@@ -77,9 +86,10 @@ What the variant does on top of the faketec/ProMicro pinout:
 
 - Pro Micro nRF52840 (nice!nano clone)
 - Ai-Thinker Ra-01SCH-P (hand-soldered, not in the JLC BOM)
-- TPS563201DDCR (C116592), 2.2 µH FNR4030S2R2MT (C167869)
-- Ceramic caps: 10 µF 0805 (C15850), 3× 22 µF 0805 (C45783), 100 µF 1206 (C15008), 2× 0.1 µF 0603 (C14663), plus C2–C5 from the parent board
-- Resistors 0603: 33 kΩ (C4216), 10 kΩ (C25804)
+- LD39200PU33R LDO (C222192), AO3401A reverse-polarity MOSFET (C15127), BLM18KG121TN1D ferrite (C85831)
+- 18650 cell with PCM and holder; J2 1x2 2.54 mm header (C492401)
+- Ceramic caps: 3× 22 µF 0805 (C45783), 100 µF 1206 (C15008), 2× 0.1 µF 0603 (C14663), 47 pF C0G 0603 (C1671), plus C4–C5 from the parent board
+- Resistors 0603: 2× 1 MΩ (C22935)
 - Electrolytic cap 220 µF 16 V, SMD D6.3×7.7 mm (C59928)
 - Push buttons, SMA-F edge connector
 - Optional: MOSFETs (SOT-23) for peripherals, 10 kΩ I2C pull-ups

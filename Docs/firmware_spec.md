@@ -53,7 +53,7 @@ Del módulo quedan sin conectar RF_EN (lleva pull-up interno, el amplificador es
 
 ## 4. Lo que se reutiliza sin cambios
 - `variants/promicro/variant.h` y `variant.cpp`, y `PromicroBoard`.
-- La clase de placa: copia `EbyteMeshBoard` como `RMN01MeshPBoard`, con fabricante `"RMN-01mesh-p"` y nombre OTA `"RMN01MeshP_OTA"`. `getBattMilliVolts()` devuelve 0, porque no hay batería y P0.31 queda al aire.
+- La clase de placa: copia `EbyteMeshBoard` como `RMN01MeshPBoard`, con fabricante `"RMN-01mesh-p"` y nombre OTA `"RMN01MeshP_OTA"`. En la placa v0.1 `getBattMilliVolts()` devuelve 0, porque no hay batería y P0.31 queda al aire. **En la v0.2 hay que quitar ese override** (pendiente): P0.31 lee la 18650 con un divisor 1M/1M, como en `PromicroBoard`. Conviene no transmitir por debajo de ~3.3 V.
 - `target.cpp`: igual que el de ebytemesh, cambiando solo la clase de placa y el wrapper. `RADIO_CLASS radio = new Module(P_LORA_NSS, P_LORA_DIO_1, P_LORA_RESET, P_LORA_BUSY, SPI);`
 - Los flags de ebytemesh: `SX126X_CURRENT_LIMIT=140`, `SX126X_RX_BOOSTED_GAIN=1`, I2C, botón, GPS, sensores y SSD1306.
 

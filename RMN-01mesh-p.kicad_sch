@@ -5,6 +5,566 @@
 	(uuid "6700ef7a-e48f-4581-809a-963b30d9cf9c")
 	(paper "A4")
 	(lib_symbols
+		(symbol "Device:FerriteBead"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "FB"
+				(at -3.81 0.635 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "FerriteBead"
+				(at 3.81 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Ferrite bead"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "L ferrite bead inductor filter"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Inductor_* L_* *Ferrite*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "FerriteBead_0_1"
+				(polyline
+					(pts
+						(xy -2.7686 0.4064) (xy -1.7018 2.2606) (xy 2.7686 -0.3048) (xy 1.6764 -2.159) (xy -2.7686 0.4064)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 0 1.2954)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 -1.2192)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "FerriteBead_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Transistor_FET:AO3401A"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "AO3401A"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "P-Channel MOSFET"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AO3401A_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 1.778) (xy 3.302 1.778) (xy 3.302 -1.778) (xy 0.762 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 0) (xy 1.27 0.381) (xy 1.27 -0.381) (xy 2.286 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 -0.508) (xy 2.921 -0.381) (xy 3.683 -0.381) (xy 3.81 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.381) (xy 2.921 0.254) (xy 3.683 0.254) (xy 3.302 -0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "AO3401A_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EbyMeshCore:LD39200PU33R"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -7.62 6.35 0)
+				(effects (font (size 1.27 1.27)))
+			)
+			(property "Value" "LD39200PU33R"
+				(at 0 8.89 0)
+				(effects (font (size 1.27 1.27)))
+			)
+			(property "Footprint" "EbyMeshCore:LD39200_DFN-6-1EP_3x3mm"
+				(at 0 0 0)
+				(hide yes)
+				(effects (font (size 1.27 1.27)))
+			)
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/ld39200.pdf"
+				(at 0 0 0)
+				(hide yes)
+				(effects (font (size 1.27 1.27)))
+			)
+			(property "Description" "2A ultra low drop LDO, 3.3V fixed, 70dB PSRR, reverse current protection, DFN-6"
+				(at 0 0 0)
+				(hide yes)
+				(effects (font (size 1.27 1.27)))
+			)
+			(symbol "LD39200PU33R_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+			)
+			(symbol "LD39200PU33R_1_1"
+				(pin power_out line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "OUT" (effects (font (size 1.27 1.27))))
+					(number "1" (effects (font (size 1.27 1.27))))
+				)
+				(pin input line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "SENSE" (effects (font (size 1.27 1.27))))
+					(number "2" (effects (font (size 1.27 1.27))))
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND" (effects (font (size 1.27 1.27))))
+					(number "3" (effects (font (size 1.27 1.27))))
+				)
+				(pin open_collector line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "PG" (effects (font (size 1.27 1.27))))
+					(number "4" (effects (font (size 1.27 1.27))))
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "EN" (effects (font (size 1.27 1.27))))
+					(number "5" (effects (font (size 1.27 1.27))))
+				)
+				(pin power_in line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "IN" (effects (font (size 1.27 1.27))))
+					(number "6" (effects (font (size 1.27 1.27))))
+				)
+				(pin passive line
+					(at 2.54 -7.62 90)
+					(length 2.54)
+					(name "EP" (effects (font (size 1.27 1.27))))
+					(number "7" (effects (font (size 1.27 1.27))))
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Conn_Coaxial"
 			(pin_names
 				(offset 1.016)
@@ -3903,7 +4463,7 @@
 		)
 		(uuid "13bcba6a-fa0b-4abf-8f4d-ce3b412b791d")
 	)
-	(label "+5v"
+	(label "+B"
 		(at 44.45 40.64 180)
 		(effects
 			(font
@@ -3913,7 +4473,7 @@
 		)
 		(uuid "167f01b2-a2ac-413d-93aa-06296466086e")
 	)
-	(label "+5v"
+	(label "+BATT"
 		(at 31.75 25.4 90)
 		(effects
 			(font
@@ -4073,16 +4633,6 @@
 		)
 		(uuid "5230e695-79fa-4c28-b95b-041e3f927481")
 	)
-	(label "GND"
-		(at 58.42 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6151167b-8602-4d14-893c-e51df6f1f7b6")
-	)
 	(label "+3.3v"
 		(at 133.35 40.64 0)
 		(effects
@@ -4133,7 +4683,7 @@
 		)
 		(uuid "722a62e4-13df-4e77-a6c6-0437f0489869")
 	)
-	(label "+5v"
+	(label "Batt%_031"
 		(at 71.12 40.64 180)
 		(effects
 			(font
@@ -4333,7 +4883,7 @@
 		)
 		(uuid "a17b1643-093f-405d-ad9c-a0976fdee40f")
 	)
-	(label "+5v"
+	(label "+BATT"
 		(at 25.4 36.83 180)
 		(effects
 			(font
@@ -4463,16 +5013,6 @@
 		)
 		(uuid "e363fea0-d3f9-4086-91fb-a7cf9e520110")
 	)
-	(label "+5v"
-		(at 58.42 40.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ea365acd-1640-4fb9-be72-cc8ba10be9f8")
-	)
 	(label "+3.3v"
 		(at 119.38 40.64 180)
 		(effects
@@ -4524,7 +5064,7 @@
 				)
 			)
 		)
-		(property "Value" "5V_IN"
+		(property "Value" "BAT"
 			(at 20.32 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4534,7 +5074,7 @@
 				)
 			)
 		)
-		(property "Footprint" "EbyMeshCore:PinHeader_5V_IN_1x02"
+		(property "Footprint" "EbyMeshCore:PinHeader_BAT_1x02"
 			(at 20.32 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4565,6 +5105,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C492401"
+			(at 20.32 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -5009,96 +5558,6 @@
 			(project "RMN-01mesh-p"
 				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
 					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 58.42 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4fda268a-04b0-4756-93aa-c00a694cabb4")
-		(property "Reference" "C2"
-			(at 58.42 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7uF"
-			(at 61.214 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "EbyMeshCore:FP-CC1206-1_25-MFG"
-			(at 59.385 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 58.42 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 58.42 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C29823"
-			(at 58.42 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "c79e66c8-096b-4edc-8706-0acc7b18c44c")
-		)
-		(pin "2"
-			(uuid "9341c06d-8904-4703-b6c9-3093a6b8a82d")
-		)
-		(instances
-			(project "RMN-01mesh-p"
-				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
-					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -6164,7 +6623,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "EbyMeshCore:FP-C1206C-EB-MFG"
+		(property "Footprint" "EbyMeshCore:C_0603_1608Metric"
 			(at 72.085 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -6197,7 +6656,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C24497"
+		(property "LCSC" "C14663"
 			(at 71.12 44.45 0)
 			(effects
 				(font
@@ -6489,10 +6948,6 @@
 		(at 106.67999999999999 107.95)
 		(uuid "388c40e9-3c89-4589-830b-ab27caf27d3c")
 	)
-	(no_connect
-		(at 132.07999999999998 102.86999999999999)
-		(uuid "ec34dcfc-976c-43ac-aa5c-c51401852219")
-	)
 	(symbol
 		(lib_id "EbyMeshCore:Ra-01SCH-P")
 		(at 213.36 110.49 0)
@@ -6618,109 +7073,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Switching:TPS563201")
-		(at 104.14 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "89aaa0a4-559f-405c-bb89-1379630e5a7d")
-		(property "Reference" "U3"
-			(at 96.52 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TPS563201"
-			(at 101.6 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "EbyMeshCore:SOT-23-6"
-			(at 105.41 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps563201.pdf"
-			(at 104.14 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "3A Synchronous Step-Down Voltage Regulator, 4.5-17V Input Voltage, 0.76V to 7V Output Voltage, Eco mode, SOT-23-6"
-			(at 104.14 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C116592"
-			(at 104.14 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5f41bc1f-2384-47ce-9c0a-72bb67f5072c")
-		)
-		(pin "2"
-			(uuid "7d9dba30-9644-44f8-adc5-034cf715b671")
-		)
-		(pin "3"
-			(uuid "0413230b-7026-4971-9066-6d05966a508b")
-		)
-		(pin "4"
-			(uuid "e75799e5-2584-45d3-a725-7ee8ca02935e")
-		)
-		(pin "5"
-			(uuid "37b3ab6d-b70c-4fb4-800c-817fbcbf4410")
-		)
-		(pin "6"
-			(uuid "d10a55ca-2f12-4e8c-aefc-9ef6b40e8912")
-		)
-		(instances
-			(project "RMN-01mesh-p"
-				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
-					(reference "U3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 83.82 66.04 0)
 		(unit 1)
@@ -6742,7 +7094,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "22uF"
 			(at 84.455 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6786,7 +7138,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C45783"
 			(at 83.82 66.04 0)
 			(effects
 				(font
@@ -6805,184 +7157,6 @@
 			(project "RMN-01mesh-p"
 				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
 					(reference "C6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 124.46 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3dce3320-ab97-45a5-8c2e-36dd1207db82")
-		(property "Reference" "C9"
-			(at 125.095 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0.1uF"
-			(at 125.095 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "EbyMeshCore:C_0603_1608Metric"
-			(at 125.425 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 124.46 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 124.46 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C14663"
-			(at 124.46 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8d2ba0fe-f878-4751-b6f5-ed3469655eea")
-		)
-		(pin "2"
-			(uuid "971be574-6d35-4fef-bf5a-ce2fcd44947b")
-		)
-		(instances
-			(project "RMN-01mesh-p"
-				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
-					(reference "C9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:L")
-		(at 134.62 58.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3582d279-0afd-4cac-b160-a66cda3bd6eb")
-		(property "Reference" "L1"
-			(at 133.35 58.42 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "2.2uH"
-			(at 136.525 58.42 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "EbyMeshCore:L_Changjiang_FNR4030S"
-			(at 134.62 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 134.62 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Inductor"
-			(at 134.62 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C167869"
-			(at 134.62 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f2269611-26e9-4c84-aaaf-8fc62075a7cb")
-		)
-		(pin "2"
-			(uuid "76e13fbc-7e2c-49f7-8cba-d3c3140bcfbd")
-		)
-		(instances
-			(project "RMN-01mesh-p"
-				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
-					(reference "L1")
 					(unit 1)
 				)
 			)
@@ -7079,96 +7253,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 154.94 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "db4fe702-632d-4dbf-a26d-328f4903bc2b")
-		(property "Reference" "C8"
-			(at 155.575 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "22uF"
-			(at 155.575 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "EbyMeshCore:C_0805_2012Metric"
-			(at 155.905 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 154.94 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C45783"
-			(at 154.94 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "2d1ffbbe-24d0-47ce-9dde-ca02df64736a")
-		)
-		(pin "2"
-			(uuid "afe40c5f-b169-46b2-a034-fc1c7652fd83")
-		)
-		(instances
-			(project "RMN-01mesh-p"
-				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
-					(reference "C8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 165.1 60.96 0)
 		(unit 1)
@@ -7189,7 +7273,7 @@
 				)
 			)
 		)
-		(property "Value" "33k"
+		(property "Value" "1M"
 			(at 165.1 60.96 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7232,7 +7316,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4216"
+		(property "LCSC" "C22935"
 			(at 165.1 60.96 0)
 			(effects
 				(font
@@ -7277,7 +7361,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1M"
 			(at 165.1 73.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7320,7 +7404,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C22935"
 			(at 165.1 73.66 0)
 			(effects
 				(font
@@ -7614,47 +7698,7 @@
 			)
 		)
 	)
-	(label "GND"
-		(at 104.14 73.66000000000001 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c7db2cea-d716-4711-b9df-a1782b5adc29")
-	)
-	(label "SW"
-		(at 114.3 63.50000000000001 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8d7b40f9-bcca-4144-b21e-390eebd784ec")
-	)
-	(label "FB"
-		(at 114.3 68.58000000000001 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ae6d657a-3568-404b-916b-259b40783add")
-	)
-	(label "VBST"
-		(at 114.3 66.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4177880d-8730-4d53-bcd3-3ccd73e82d7b")
-	)
-	(label "+5v"
+	(label "+B_RF"
 		(at 83.82 62.230000000000004 270)
 		(effects
 			(font
@@ -7674,56 +7718,6 @@
 		)
 		(uuid "5e101e55-c96a-489c-ad81-4f49996641df")
 	)
-	(label "SW"
-		(at 124.46 62.230000000000004 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "37f7c3dd-e74b-45dc-9a5e-5c1552cbddff")
-	)
-	(label "VBST"
-		(at 124.46 69.85000000000001 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "04ca7ba0-befd-43b5-8932-fd172a529efb")
-	)
-	(label "SW"
-		(at 134.62 54.61 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6ced8f52-f71c-4988-bec5-cbac068313e7")
-	)
-	(label "+3.3v"
-		(at 134.62 62.230000000000004 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0c2cbed5-cbb8-4a03-910c-ee08a8737e4c")
-	)
-	(wire
-		(pts
-			(xy 147.32 62.230000000000004) (xy 134.62 62.230000000000004)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6359f34c-7992-4257-8f2e-7b9529cf0604")
-	)
 	(label "GND"
 		(at 147.32 69.85000000000001 90)
 		(effects
@@ -7734,27 +7728,7 @@
 		)
 		(uuid "5945fb4d-49ef-4b36-87c1-7d03c9d77915")
 	)
-	(label "+3.3v"
-		(at 154.94 62.230000000000004 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "484f9c95-4c6b-4b3f-b33d-f45f5de8896a")
-	)
-	(label "GND"
-		(at 154.94 69.85000000000001 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a438ce8e-2b77-42f4-8269-23973f86bf97")
-	)
-	(label "+3.3v"
+	(label "+B"
 		(at 165.1 57.15 270)
 		(effects
 			(font
@@ -7764,7 +7738,7 @@
 		)
 		(uuid "f1e8786f-00ed-46e0-a044-678943082477")
 	)
-	(label "FB"
+	(label "Batt%_031"
 		(at 165.1 64.77 90)
 		(effects
 			(font
@@ -7794,7 +7768,7 @@
 		)
 		(uuid "483446ee-9276-4565-977a-fd54aa5cc324")
 	)
-	(label "+3.3v"
+	(label "+3V3_RF"
 		(at 238.76 62.230000000000004 270)
 		(effects
 			(font
@@ -7814,7 +7788,7 @@
 		)
 		(uuid "ad4ea32e-3eef-4b6a-97b2-d4c9faa543ac")
 	)
-	(label "+3.3v"
+	(label "+3V3_RF"
 		(at 248.92 62.230000000000004 270)
 		(effects
 			(font
@@ -7834,7 +7808,7 @@
 		)
 		(uuid "9a453732-f74c-4cb4-bed4-8dd017014673")
 	)
-	(label "+3.3v"
+	(label "+3V3_RF"
 		(at 259.08 62.230000000000004 270)
 		(effects
 			(font
@@ -8020,7 +7994,7 @@
 		)
 		(uuid "4a3c01c9-ef41-49e2-8db7-92bd953fb1ee")
 	)
-	(text "Ra-01SCH-P (LLCC68 + KCT8102L PA, cristal 32 MHz, sin TCXO):\n- 3V3 (3.0-3.6 V, >1 A) desde U3 TPS563201 (5 V -> 3.3 V, 3 A). Nunca a +5v.\n- VCCPA sin conectar (BOM estandar: PA alimentado desde 3V3).\n- RF_EN sin conectar: pull-up interno de 10k, PA siempre activo.\n- DIO2 conmuta TX/RX dentro del modulo; DIO3 sin uso (sin TCXO).\n- Potencia del LLCC68 <= 3 dBm: el PA se quema con mas de +15 dBm de entrada."
+	(text "Ra-01SCH-P (LLCC68 + KCT8102L PA, cristal 32 MHz, sin TCXO):\n- 3V3 (3.0-3.6 V, >1 A) desde U3 LD39200 (LDO 2 A, solo radio). Nunca a +B.\n- VCCPA sin conectar (BOM estandar: PA alimentado desde 3V3).\n- RF_EN sin conectar: pull-up interno de 10k, PA siempre activo.\n- DIO2 conmuta TX/RX dentro del modulo; DIO3 sin uso (sin TCXO).\n- Potencia del LLCC68 <= 3 dBm: el PA se quema con mas de +15 dBm de entrada."
 		(exclude_from_sim no)
 		(at 190.5 140.97 0)
 		(effects
@@ -8031,7 +8005,7 @@
 		)
 		(uuid "79d3e6dd-739e-4f2b-854b-33dac137a4b5")
 	)
-	(label "+3.3v"
+	(label "+3V3_RF"
 		(at 200.66000000000003 97.78999999999999 180)
 		(effects
 			(font
@@ -8071,26 +8045,6 @@
 		)
 		(uuid "bf4ae9d0-0528-4083-8e49-ee3077cba8d3")
 	)
-	(label "+5v"
-		(at 93.98 63.50000000000001 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9e74d44e-a192-483e-ab69-e5d25c2293ac")
-	)
-	(label "+5v"
-		(at 93.98 68.58000000000001 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "84f102b2-492b-4937-8674-da21adba3c27")
-	)
 	(label "GND"
 		(at 210.82000000000002 128.26999999999998 90)
 		(effects
@@ -8120,6 +8074,635 @@
 			(justify left bottom)
 		)
 		(uuid "72841dd4-3cc0-46ce-890c-99520c248a54")
+	)
+	(symbol
+		(lib_id "EbyMeshCore:LD39200PU33R")
+		(at 104.14 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6483ea66-1e87-4584-87b0-97fc218cf5a0")
+		(property "Reference" "U3"
+			(at 96.52 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LD39200PU33R"
+			(at 96.52 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "EbyMeshCore:LD39200_DFN-6-1EP_3x3mm"
+			(at 104.14 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/ld39200.pdf"
+			(at 104.14 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "2A ultra low drop LDO, 3.3V fixed, 70dB PSRR, reverse current protection, DFN-6"
+			(at 104.14 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C222192"
+			(at 104.14 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d6a72519-424d-4a97-93c7-ed6cc426a2c9")
+		)
+		(pin "2"
+			(uuid "0953ba0f-d0df-4acf-8448-5f01f236e9fb")
+		)
+		(pin "3"
+			(uuid "a9248a40-530c-4e4a-b50c-a97fe1bc29a6")
+		)
+		(pin "4"
+			(uuid "9213e4bd-e7b9-4a71-859b-c0ae10e3c7c8")
+		)
+		(pin "5"
+			(uuid "798f7830-51a4-4cfd-8347-58e926f0c998")
+		)
+		(pin "6"
+			(uuid "51a2c85a-9c8b-4dee-b828-3d932e401111")
+		)
+		(pin "7"
+			(uuid "e977260f-e383-47c8-8f78-de6f039f530d")
+		)
+		(instances
+			(project "RMN-01mesh-p"
+				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:FerriteBead")
+		(at 134.62 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "198eaa4c-2b79-4acd-aa11-b40fe06a3245")
+		(property "Reference" "FB1"
+			(at 137.16 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "120R@100MHz 3A"
+			(at 127 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "EbyMeshCore:L_0603_1608Metric"
+			(at 134.62 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Ferrite bead"
+			(at 134.62 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C85831"
+			(at 134.62 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ba44cf47-2201-47a2-afb0-7d78be20d653")
+		)
+		(pin "2"
+			(uuid "484e4f5e-9d2f-4449-bb13-55472a3fcaa0")
+		)
+		(instances
+			(project "RMN-01mesh-p"
+				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
+					(reference "FB1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:AO3401A")
+		(at 91.44 44.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "939bd314-39f1-46a9-9aad-a2c222ea0a5b")
+		(property "Reference" "Q4"
+			(at 95.25 43.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3401A"
+			(at 95.25 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "EbyMeshCore:SOT23-3"
+			(at 91.44 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+			(at 91.44 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "P-channel MOSFET, reverse battery protection"
+			(at 91.44 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15127"
+			(at 91.44 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b0ebb61d-d75b-4183-bb1d-68dd48d30f4a")
+		)
+		(pin "2"
+			(uuid "18546864-4dfb-465f-99e9-71f7e689653e")
+		)
+		(pin "3"
+			(uuid "64972810-1605-45a8-a81f-2e537e14cb28")
+		)
+		(instances
+			(project "RMN-01mesh-p"
+				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
+					(reference "Q4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 269.24 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3179b212-5e60-4fe7-ac07-3a761cfee425")
+		(property "Reference" "C9"
+			(at 269.875 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "47pF C0G"
+			(at 269.875 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "EbyMeshCore:C_0603_1608Metric"
+			(at 269.24 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 269.24 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 269.24 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1671"
+			(at 269.24 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c4eecba3-af30-4afe-9eeb-920d43965b41")
+		)
+		(pin "2"
+			(uuid "a4f98da1-c2d8-4503-a0e5-abb81ede87c1")
+		)
+		(instances
+			(project "RMN-01mesh-p"
+				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "+B_RF"
+		(at 93.98 63.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "40a7aeee-e170-4e51-8b63-747c53a3f4be")
+	)
+	(label "+3.3v"
+		(at 93.98 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d4951358-976e-4786-bc40-a655f7ebce48")
+	)
+	(label "+3V3_RF"
+		(at 114.3 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c346f74-dab7-4933-a432-9c37b97a3a35")
+	)
+	(label "+3V3_RF"
+		(at 114.3 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "29da7a0f-f1f3-482b-98e8-9a1400ceccbd")
+	)
+	(label "GND"
+		(at 104.14 73.66 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d12e0cb2-b44a-44fd-8cfe-2eca313598bc")
+	)
+	(label "GND"
+		(at 106.68 73.66 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f978cde7-7bf1-4d13-b0d5-b40ba29dbcc7")
+	)
+	(no_connect
+		(at 114.3 68.58)
+		(uuid "2949cd4d-1070-48a1-8da4-ae64e38114bc")
+	)
+	(label "+B"
+		(at 134.62 62.23 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c48ccc45-0827-4e41-a3be-4dfa8154f718")
+	)
+	(label "+B_RF"
+		(at 134.62 69.85 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "090c2986-47c1-419d-bfc3-ba04a118ec1f")
+	)
+	(label "+3V3_RF"
+		(at 147.32 62.23 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6880bd45-53a9-445d-8e3b-a785149bdc2e")
+	)
+	(label "+3V3_RF"
+		(at 269.24 62.23 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7813aae0-4a89-476f-bf04-d5bc0718375c")
+	)
+	(label "GND"
+		(at 269.24 69.85 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fdadfc9e-f567-4cc4-85af-5724ff89ec07")
+	)
+	(label "GND"
+		(at 86.36 44.45 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a3cc4f13-3746-4e5f-bb2d-34680cbf0e28")
+	)
+	(label "+B"
+		(at 93.98 49.53 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0ed7569e-d70c-4ab1-b62b-91e97c044b31")
+	)
+	(label "+BATT"
+		(at 93.98 39.37 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9fd99fac-0a30-41eb-8015-73faf556d512")
+	)
+	(label "Batt%_031"
+		(at 132.08 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bcee48c8-9326-4dfb-9c76-814abfa14199")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 66.04 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "46c244c1-ed58-4c5e-b924-903d6c2d8d8f")
+		(property "Reference" "#FLG04"
+			(at 66.04 55.245 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 66.04 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 66.04 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0db7d2f1-24f7-4916-8df0-056896e68aea")
+		)
+		(instances
+			(project "RMN-01mesh-p"
+				(path "/6700ef7a-e48f-4581-809a-963b30d9cf9c"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "+B_RF"
+		(at 66.04 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "562165cf-db46-4517-8545-92df65584df4")
+	)
+	(text "v0.2: 18650 1S (J2) -> Q4 (polaridad inversa) -> +B (Pro Micro B+) -> FB1 -> U3 LDO -> +3V3_RF (solo radio).\n+3.3v es SALIDA del Pro Micro (ME6217): no alimentarla desde fuera. Alimenta J3, J4, R1, R2 y EN de U3."
+		(exclude_from_sim no)
+		(at 152.4 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b6ec267c-8673-4ce3-8f1f-176d00e6e6fa")
 	)
 	(sheet_instances
 		(path "/"

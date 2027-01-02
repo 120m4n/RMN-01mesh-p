@@ -1,5 +1,7 @@
 # Alimentación solar para nodo repetidor MeshCore (5 V estables)
 
+> **Solo para la placa v0.1 (y EbyMeshCore v0.1).** En la RMN-01mesh-p v0.2, J2 es entrada de batería 1S (3.0–4.2 V): **no conectar 5 V**. Ahí sobran el XL3608 y el condensador de 1000 µF: panel → CN3065 → 18650 con protección → fusible → J2.
+
 Diseño solo con módulos comerciales, conectores Wago 221 y bornes: sin PCB y sin soldar.
 Sirve para RMN-01mesh-p y EbyMeshCore (ambas aceptan 5 V en J2, máximo 5.5 V; E22P: 5.25 V).
 
@@ -85,7 +87,7 @@ Añadir paneles o un segundo CN3065 solo si la medición lo pide.
 3. Ajustar el XL3608 **con la placa conectada y transmitiendo**, no en vacío. Si al transmitir cae por debajo de 4.6 V, el problema son los cables o la batería, no el elevador.
 4. Poner un borne de prueba en J2 para medir. Si la placa sigue reiniciándose al transmitir, subir el condensador a 2200 µF.
 
-## 7. Futuro (v0.2 de la placa): LiFePO4 directo a 3.3 V
+## 7. Futuro (no implementado en la v0.2): LiFePO4 directo a 3.3 V
 
 El elevador existe solo porque la placa pide 5 V. El Ra-01SCH-P trabaja a 3.0–3.6 V, y una celda LiFePO4 da 3.2–3.4 V nominales y 3.6 V como máximo en carga, así que puede alimentar el módulo directamente:
 
